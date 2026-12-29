@@ -1,0 +1,10 @@
+/qa/
+/FanXunerN.exe
+*.zip
+.vs/
+bin/
+obj/
+*.user
+usage.txt*
+Thumbs.db
+Desktop.ini
