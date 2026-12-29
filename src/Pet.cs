@@ -335,7 +335,7 @@ internal sealed partial class PetWindow:Window
                 if(dir>=0){moving=true;Actor.Seek(dir,now);}
             }
         }
-        Actor.Step(now,dragging,moving,gate.Over);
+        Actor.Step(now,dragging,moving,gate.Over,pressed||single.IsEnabled||menu);
         Draw();
 
         TimedStop();

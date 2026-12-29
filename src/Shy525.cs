@@ -7,7 +7,7 @@ internal sealed partial class Actor {
     long lastPaint525=-1000,trackingBlink525=-1000;
     string lastFrame525,interrupted525;
     void BlinkWhileLooking525(long now){
-        if(Rest==RestFace.Shy && Look>=0 && now>=blinkAt){
+        if(Rest!=RestFace.Relaxed && Look>=0 && now>=blinkAt){
             trackingBlink525=now;
             blinkAt=now+random.Next(2350,4200);
         }

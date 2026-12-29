@@ -7,6 +7,62 @@ internal static class PetTests
 {
     static int n;
     static void Verify(bool value,string reason){if(!value)throw new Exception(reason);n++;}
+    static void CheckIdleFaces()
+    {
+        // Exercise the same scheduler and motion updates as the live window.
+        foreach(string mode in new[]{"tracking","hover","manual","quiet"}){
+            var a=new Actor();
+            var m=new Motion();
+            int changes=0, lastChange=0, nextTap=12000;
+            bool wideBlink=false;
+            var last=RestFace.Relaxed;
+            a.Begin("bow",0);
+            for(int t=0;t<=110000;t+=40){
+                bool tracking=mode=="tracking";
+                if(tracking)a.Seek(t/1000%8,t);
+                if(mode=="manual" && t>=nextTap && !a.Busy){
+                    a.Begin("tap",t);nextTap=t+11700;
+                }
+                a.Step(t,false,tracking,mode=="hover");
+                a.UpdateMotion(m,t,false);
+                if(m.RestWide==1 && m.RestBlink>.9)wideBlink=true;
+                if(!m.RestSettled || m.RestBlink!=0 || a.Rest==last)continue;
+                Verify(a.Rest==(last==RestFace.Relaxed?RestFace.Open:RestFace.Relaxed),mode+" alternates");
+                Verify(m.RestWide==(a.Rest==RestFace.Open?1:0) && m.RestShy==0,mode+" visible idle face");
+                Verify(t-lastChange<40000,mode+" bounded switch");
+                changes++;last=a.Rest;lastChange=t;
+            }
+            Verify(changes>=3,mode+" no starvation");
+            if(mode=="tracking")Verify(wideBlink,"wide blink during gaze");
+        }
+        var pet=new Actor();
+        var live=new Motion();
+        pet.Step(17000,false,true,true,true);
+        Verify(pet.Rest==RestFace.Relaxed,"pending click takes priority");
+        pet.Reset(18000);
+        pet.RandomAct(18000);
+        for(int t=18000;t<=30000;t+=20)pet.Step(t,false,false,false);
+        pet.UpdateMotion(live,30000,false);
+        Verify(live.RestWide==1,"explicit random opens eyes");
+        pet.Begin("pat",30020);
+        Verify(pet.BeforeAction==RestFace.Open,"pat from open");
+        pet.Step(34820,false,false,false);
+        pet.UpdateMotion(live,34820,false);
+        Verify(live.RestShy==1 && live.RestWide==0,"pat settles shy");
+        pet.Begin("right",34900);
+        Verify(pet.Rest==RestFace.Open,"pickup restores open");
+        pet.Begin("land",34950);
+        for(int t=34950;t<=36200;t+=20)pet.Step(t,false,false,false);
+        pet.UpdateMotion(live,36200,false);
+        Verify(live.RestWide==1,"landing keeps open");
+        pet.Begin("pat",36220);
+        pet.Step(41020,false,false,false);
+        pet.Step(42100,false,true,true);
+        Verify(pet.Rest==RestFace.Shy,"short hover preserves shy");
+        pet.Step(64000,false,true,true);
+        Verify(pet.Rest==RestFace.Relaxed && Choreography.IdleActs.Contains(pet.ActionName),"random leaves shy");
+    }
+
     static void CheckUsageImport()
     {
         string root = Path.Combine(Path.GetTempPath(), "pet-import-" + Guid.NewGuid().ToString("N"));
@@ -400,6 +456,7 @@ internal static class PetTests
         }
         Verify(MusicCard.Duration(TimeSpan.FromSeconds(60*60*125+67))=="125:01:07","total hours");
         Verify(MusicCard.Duration(TimeSpan.Zero)=="00:00:00","empty timer");
+        CheckIdleFaces();
         CheckUsageImport();
         Console.WriteLine(n+" checks passed. "+set.Count+" frames.");
     }

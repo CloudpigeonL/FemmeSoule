@@ -29,6 +29,7 @@ internal sealed partial class Actor {
         }
         lastPick=bag[--remaining];
         Begin(lastPick,now);
+        renewIdleInterval=true;
         normal=normal==RestFace.Open?RestFace.Relaxed:RestFace.Open;
         Rest=normal;
     }

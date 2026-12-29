@@ -79,6 +79,8 @@ internal sealed partial class Actor
     internal bool DemoMode {get;private set;}
     internal int CupIndex {get;private set;}
     int index,nextDemo,demoEnd,queuedCups;
+    // Startup, a random performance or a pat earns a full idle interval.
+    bool renewIdleInterval=true;
     long nextBeat,gestureAt=12500,blinkAt=2300,cupAt=-100000,lookAt;
     readonly Random random=new Random();
     internal void Begin(string name,long now)
@@ -96,7 +98,7 @@ internal sealed partial class Actor
         // only after crossing the drag threshold, before capturing the face.
         if((name=="left" || name=="right") && Rest==RestFace.Shy) Rest=normal;
         BeforeAction=name=="pat"?patFace525:Busy&&ActionName!="blink"?RestFace.Relaxed:Rest;
-        if(name=="pat")Rest=RestFace.Shy;
+        if(name=="pat"){Rest=RestFace.Shy;renewIdleInterval=true;}
         ActionName=name;Started=now;
         index=0;
         var first=Choreography.Clips[name][0];
@@ -107,7 +109,7 @@ internal sealed partial class Actor
     {
         if(Busy&&ActionName!="blink")settleAt=now;
         DemoMode=false;queuedCups=0;ActionName=null;Look=-1;Frame="idle1";
-        blinkAt=now+2400;gestureAt=now+15000;
+        blinkAt=now+2400;gestureAt=now+15000;renewIdleInterval=false;
     }
     internal void Demo(long now,bool newGestures=false)
     {
@@ -142,7 +144,7 @@ internal sealed partial class Actor
         }
         Frame=Choreography.Directions[Look];lookAt=now+83;
     }
-    internal void Step(long now,bool dragging,bool pointerActive,bool over)
+    internal void Step(long now,bool dragging,bool pointerActive,bool over,bool interacting=false)
     {
         if(Busy){
             if(now<nextBeat)return;
@@ -152,9 +154,11 @@ internal sealed partial class Actor
                 else {
                     if(ActionName!="blink"){
                         settleAt=ActionName=="pat"?now-SettleTime:now;
-                        // Give the returned expression a full interval even if a pat
-                        // or a manual action happened just before the auto deadline.
-                        gestureAt=now+random.Next(14500,20800);
+                        // Manual clips need a short settling period. Repeated requests
+                        // must not restart the entire automatic countdown each time.
+                        gestureAt=renewIdleInterval||DemoMode ? now+random.Next(14500,20800)
+                                                             : Math.Max(gestureAt,now+1200);
+                        renewIdleInterval=false;
                     }
                     ActionName=null;Frame="idle1";
                     if(queuedCups>0){queuedCups--; Drink(now);return;}
@@ -171,13 +175,15 @@ internal sealed partial class Actor
             return;
         }
         if(Paused||dragging)return;
+        // Gaze and panel hover may defer the gesture briefly, never indefinitely.
+        // A pending click still takes priority over starting an automatic clip.
+        if(!interacting && now>=gestureAt && (!(pointerActive||over) || now-gestureAt>=900)){
+            RandomAct(now);
+            return;
+        }
         if(pointerActive){BlinkWhileLooking525(now);return;}
         if(Look>=0){Seek(-1,now);blinkAt=Math.Max(blinkAt,now+360);return;}
         if(now>=lookAt)Frame="idle1";
-        if(now>=gestureAt&&!over){
-            RandomAct(now);
-        }else if(now>=blinkAt){
-            Start("blink",now);
-        }
+        if(now>=blinkAt)Start("blink",now);
     }
 }

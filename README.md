@@ -1,6 +1,6 @@
 # 梵醺儿 Femme Soule
 
-**1.0.3(N) · Windows版**　[下载 Windows x64 版](https://github.com/CloudpigeonL/FemmeSoule/releases/download/v1.0.3-N-FemmeSoule/FemmeSoule-1.0.3-N-win-x64.zip) · [查看发行说明](https://github.com/CloudpigeonL/FemmeSoule/releases/tag/v1.0.3-N-FemmeSoule)
+**1.0.3(N) · Windows版**　[下载 Windows x64 版](https://github.com/CloudpigeonL/FemmeSoule/releases/download/v1.0.3-N-fix1/FemmeSoule-1.0.3-N-win-x64.zip) · [查看发行说明](https://github.com/CloudpigeonL/FemmeSoule/releases/tag/v1.0.3-N-fix1)
 
 **所有内容均为AI生成，请小心使用！**
 梵醺儿是一只会跟着鼠标转头的同人桌宠。把鼠标移到她身上，就能看到网易云音乐的封面、歌名和播放按钮。移开鼠标，面板会自动收起。
@@ -21,7 +21,7 @@
 
 | 操作 | 反应 |
 | --- | --- |
-| 在周围移动鼠标 | 她会朝八个方向跟随视线，待机时也会眨眼。 |
+| 在周围移动鼠标 | 她会朝八个方向跟随视线，待机时也会眨眼。每次随机动作结束后，眯眼和完全睁眼两种普通待机会交替出现。 |
 | 单击 | 依次播放「第一杯 · 抿一口」「第二杯 · 仰头倒酒」「第三杯 · 杯子呢？」。间隔超过 90 秒会从第一杯重新开始。 |
 | 双击 | 白手套轻轻摸头，结束后她会脸红微笑。拖起她或触发随机动作即可结束害羞待机。 |
 | 按住并拖动 | 提起她，停住时会悬挂，松手后落地。 |
