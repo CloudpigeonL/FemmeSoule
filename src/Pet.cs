@@ -346,8 +346,8 @@ internal static class Program
     [STAThread]
     public static int Main()
     {
-        using(var back=new EventWaitHandle(false,EventResetMode.AutoReset,@"Local\FanXunerN.Music.Show.1"))
-        using(var guard=new Mutex(false,@"Local\FanXunerN.Music.1"))
+        using(var back=new EventWaitHandle(false,EventResetMode.AutoReset,@"Local\FemmeSouleN.Music.Show.1"))
+        using(var guard=new Mutex(false,@"Local\FemmeSouleN.Music.1"))
         {
             bool own;
             try{own=guard.WaitOne(0);}catch(AbandonedMutexException){own=true;}

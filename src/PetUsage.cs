@@ -29,18 +29,18 @@ internal sealed class PetUsage : IDisposable
         return () => fallback.Elapsed.Ticks;
     }
 
-    private static string DataDirectory()
+    private static string DataDirectory(string app)
     {
 #if TEST_WINDOW || PET_AUDIT
         return null;
 #else
         var root = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        return String.IsNullOrEmpty(root) ? null : Path.Combine(root, "FanXuner", "StandaloneN");
+        return String.IsNullOrEmpty(root) ? null : Path.Combine(root, app, "StandaloneN");
 #endif
     }
 
     private readonly Func<long> clock;
-    private readonly string path;
+    private readonly string path, legacyPath;
     private readonly Timer timer;
     private readonly object gate = new object();
     private readonly object sampleGate = new object();
@@ -48,17 +48,19 @@ internal sealed class PetUsage : IDisposable
     private bool loaded, validPrimary, disposed;
     private volatile bool saved;
 
-    internal PetUsage() : this(DataDirectory()) { }
+    internal PetUsage() : this(DataDirectory("FemmeSoule"), CreateClock(), 30000, DataDirectory("FanXuner")) { }
     internal PetUsage(string directory) : this(directory, CreateClock(), 30000) { }
 
     // An injected elapsed clock and a scratch directory allow deterministic
     // checks without touching the user's real usage history.
-    internal PetUsage(string directory, Func<long> elapsedClock, int intervalMs)
+    internal PetUsage(string directory, Func<long> elapsedClock, int intervalMs, string legacyDirectory = null)
     {
         clock = elapsedClock;
         if (String.IsNullOrEmpty(directory)) return;
         path = Path.Combine(directory, "usage.txt");
-        try { Load(); }
+        if (!String.IsNullOrEmpty(legacyDirectory))
+            legacyPath = Path.Combine(legacyDirectory, "usage.txt");
+        try { if (Load()) Save(false); }
         catch (IOException) { }
         catch (UnauthorizedAccessException) { }
         timer = new Timer(delegate { Save(false); }, null, intervalMs, intervalMs);
@@ -100,7 +102,8 @@ internal sealed class PetUsage : IDisposable
 
     // Read errors (e.g. a locked file) leave loaded=false. Retry before any
     // save so an inaccessible existing total can never be replaced with zero.
-    private void Load()
+    // Return true when the imported total should be persisted immediately.
+    private bool Load()
     {
         long value;
         bool missing;
@@ -110,9 +113,22 @@ internal sealed class PetUsage : IDisposable
             if (!Read(path + ".bak", out value, out backupMissing)) value = 0;
             missing = missing && backupMissing;
         }
+        // Only import on first use. Never merge totals or write to the old directory.
+        bool imported = false;
+        if (missing && legacyPath != null) {
+            bool absent;
+            if (!Read(legacyPath, out value, out absent)) {
+                bool backupAbsent;
+                imported = Read(legacyPath + ".bak", out value, out backupAbsent);
+                missing = absent && backupAbsent;
+            } else {
+                imported = true;
+            }
+        }
         Interlocked.Exchange(ref previous, value);
         loaded = true;
-        saved = validPrimary || missing;
+        saved = !imported && (validPrimary || missing);
+        return imported;
     }
 
     private void Save(bool final)

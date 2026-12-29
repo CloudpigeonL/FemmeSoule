@@ -1,6 +1,6 @@
-# 梵醺儿 FanXuner
+# 梵醺儿 Femme Soule
 
-**1.0.3(N) · Windows版**　[下载 Windows x64 版](https://github.com/CloudpigeonL/FanXuner/releases/download/v1.0.3-N/FanXuner-1.0.3-N-win-x64.zip) · [查看发行说明](https://github.com/CloudpigeonL/FanXuner/releases/tag/v1.0.3-N)
+**1.0.3(N) · Windows版**　[下载 Windows x64 版](https://github.com/CloudpigeonL/FemmeSoule/releases/download/v1.0.3-N-FemmeSoule/FemmeSoule-1.0.3-N-win-x64.zip) · [查看发行说明](https://github.com/CloudpigeonL/FemmeSoule/releases/tag/v1.0.3-N-FemmeSoule)
 
 梵醺儿是一只会跟着鼠标转头的同人桌宠。把鼠标移到她身上，就能看到网易云音乐的封面、歌名和播放按钮。移开鼠标，面板会自动收起。
 
@@ -10,7 +10,7 @@
 
 ## 第一次使用
 
-1. 下载上方的 `FanXuner-1.0.3-N-win-x64.zip`，解压后双击 `FanXunerN.exe`。运行环境为 64 位 Windows 10 1809 及以上版本或 Windows 11，需 .NET Framework 4.8。
+1. 下载上方的 `FemmeSoule-1.0.3-N-win-x64.zip`，解压后双击 `FemmeSouleN.exe`。运行环境为 64 位 Windows 10 1809 及以上版本或 Windows 11，需 .NET Framework 4.8。
 2. 梵醺儿会在主屏右下角鞠躬，默认大小为 75%。按住左键拖动她就能搬家。找不到她时，再次运行程序可把她唤回右下角。
 3. 右键可调整大小、置顶、视线跟随和自动动作，也可以选择「退出桌宠」。
 
@@ -47,7 +47,7 @@
 
 ## 陪伴时长保存在本机
 
-「累计陪伴」包含本次使用时间，电脑休眠期间暂停计时。程序每 30 秒及正常退出时保存，存档位于 `%LOCALAPPDATA%\FanXuner\StandaloneN\usage.txt`，同目录下的 `usage.txt.bak` 是备份。换电脑时可先退出桌宠，再复制这两个文件。
+「累计陪伴」包含本次使用时间，电脑休眠期间暂停计时。程序每 30 秒及正常退出时保存，存档位于 `%LOCALAPPDATA%\FemmeSoule\StandaloneN\usage.txt`，同目录下的 `usage.txt.bak` 是备份。从旧版升级时，请先退出旧程序。首次运行会自动继承本机已有的陪伴时长。换电脑时可先退出桌宠，再复制这两个文件。
 
 ## 从源码构建
 
@@ -58,6 +58,6 @@
 .\build.ps1 -SelfTest
 ```
 
-第一条命令生成 `FanXunerN.exe`，第二条编译并运行自检。动画与窗口代码位于 [src](src/)，角色图层和索引位于 [layers/parts](layers/parts/)，测试和预览工具位于 [tools](tools/)。
+第一条命令生成 `FemmeSouleN.exe`，第二条编译并运行自检。动画与窗口代码位于 [src](src/)，角色图层和索引位于 [layers/parts](layers/parts/)，测试和预览工具位于 [tools](tools/)。
 
 本项目为非官方同人作品。角色和网易云音乐标识归各自权利人所有。

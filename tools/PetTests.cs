@@ -7,6 +7,26 @@ internal static class PetTests
 {
     static int n;
     static void Verify(bool value,string reason){if(!value)throw new Exception(reason);n++;}
+    static void CheckUsageImport()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "pet-import-" + Guid.NewGuid().ToString("N"));
+        string old = Path.Combine(root, "old"), current = Path.Combine(root, "new");
+        Directory.CreateDirectory(old);
+        string file = Path.Combine(old, "usage.txt");
+        try {
+            File.WriteAllText(file, "broken");
+            File.WriteAllText(file + ".bak", "120");
+            using (var usage = new PetUsage(current, () => 3, 30000, old))
+                Verify(usage.Total.Ticks == 123, "import previous backup");
+            Verify(File.ReadAllText(file) == "broken", "old files untouched");
+            File.WriteAllText(file, "350");
+            using (var usage = new PetUsage(current, () => 5, 30000, old))
+                Verify(usage.Total.Ticks == 128, "existing counter has priority");
+            using (var usage = new PetUsage(Path.Combine(root, "first"), () => 4, 30000, old))
+                Verify(usage.Total.Ticks == 354, "import original primary");
+        } finally { Directory.Delete(root, true); }
+    }
+
     static void CheckHover(Stage stage)
     {
         var outside=new Point(4,202);
@@ -380,6 +400,7 @@ internal static class PetTests
         }
         Verify(MusicCard.Duration(TimeSpan.FromSeconds(60*60*125+67))=="125:01:07","total hours");
         Verify(MusicCard.Duration(TimeSpan.Zero)=="00:00:00","empty timer");
+        CheckUsageImport();
         Console.WriteLine(n+" checks passed. "+set.Count+" frames.");
     }
 }

@@ -6,7 +6,7 @@ if($Check){& "$PSScriptRoot\probe.ps1" -Tag all -Full;return}
 $net="$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
 $compiler="$net\csc.exe"
 $kind='winexe'
-$file='FanXunerN.exe'
+$file='FemmeSouleN.exe'
 if($GUI){$file='qa\WindowCheck.exe'}
 if($Preview){$file='qa\MusicPreview.exe';$kind='exe'}
 if($SelfTest){$file='qa\Test.exe';$kind='exe'}
