@@ -1,8 +1,8 @@
 # 梵醺儿 FanXuner
 
-**1.0.3(N) · Windows 独立音乐版**　[下载 Windows x64 版](https://github.com/CloudpigeonL/FanXuner/releases/download/v1.0.3-N/FanXuner-1.0.3-N-win-x64.zip) · [查看发行说明](https://github.com/CloudpigeonL/FanXuner/releases/tag/v1.0.3-N)
+**1.0.3(N) · Windows版**　[下载 Windows x64 版](https://github.com/CloudpigeonL/FanXuner/releases/download/v1.0.3-N/FanXuner-1.0.3-N-win-x64.zip) · [查看发行说明](https://github.com/CloudpigeonL/FanXuner/releases/tag/v1.0.3-N)
 
-梵醺儿是一只会跟着鼠标转头的同人桌宠。单击请她喝一杯，双击摸摸头。想换歌时，把鼠标移到她身上，就能看到网易云音乐的封面、歌名和播放按钮。移开鼠标，面板会自动收起。
+梵醺儿是一只会跟着鼠标转头的同人桌宠。把鼠标移到她身上，就能看到网易云音乐的封面、歌名和播放按钮。移开鼠标，面板会自动收起。
 
 ![梵醺儿和悬停时显示的音乐面板](preview/music-demo.png)
 
@@ -14,7 +14,7 @@
 2. 梵醺儿会在主屏右下角鞠躬，默认大小为 75%。按住左键拖动她就能搬家。找不到她时，再次运行程序可把她唤回右下角。
 3. 右键可调整大小、置顶、视线跟随和自动动作，也可以选择「退出桌宠」。
 
-动画和面板资源已内嵌。独立版不连接 Codex。没有打开网易云音乐时，桌宠互动、时钟和陪伴计时照常工作。
+没有打开网易云音乐时，桌宠互动、时钟和陪伴计时照常工作。
 
 ## 和她互动
 
@@ -59,7 +59,5 @@
 ```
 
 第一条命令生成 `FanXunerN.exe`，第二条编译并运行自检。动画与窗口代码位于 [src](src/)，角色图层和索引位于 [layers/parts](layers/parts/)，测试和预览工具位于 [tools](tools/)。
-
-1.0.3(N) 调整了绘制节奏。待机时目标为每秒 30 帧，转头、眨眼、拖动和播放动作时目标为每秒 60 帧。姿势静止时会跳过重复绘制。实际帧率取决于系统负载和显示器刷新率。
 
 本项目为非官方同人作品。角色和网易云音乐标识归各自权利人所有。
