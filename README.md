@@ -2,6 +2,7 @@
 
 **1.0.3(N) · Windows版**　[下载 Windows x64 版](https://github.com/CloudpigeonL/FemmeSoule/releases/download/v1.0.3-N-FemmeSoule/FemmeSoule-1.0.3-N-win-x64.zip) · [查看发行说明](https://github.com/CloudpigeonL/FemmeSoule/releases/tag/v1.0.3-N-FemmeSoule)
 
+**所有内容均为AI生成，请小心使用！**
 梵醺儿是一只会跟着鼠标转头的同人桌宠。把鼠标移到她身上，就能看到网易云音乐的封面、歌名和播放按钮。移开鼠标，面板会自动收起。
 
 ![梵醺儿和悬停时显示的音乐面板](preview/music-demo.png)
